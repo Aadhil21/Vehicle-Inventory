@@ -1,0 +1,107 @@
+.title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2xl);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-3xl);
+}
+
+.section {
+  margin-bottom: var(--space-2xl);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+}
+
+.inquiryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.inquiryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.inquiryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inquiryUser {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.inquiryVehicle {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.inquiryStatus {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status_NEW {
+  background: var(--color-accent-hypercar-dim);
+  color: var(--color-accent-hypercar);
+}
+
+.status_READ {
+  background: var(--color-accent-motorcycle-dim);
+  color: var(--color-accent-motorcycle);
+}
+
+.status_RESPONDED {
+  background: var(--color-success-dim);
+  color: var(--color-success);
+}
+
+.status_CLOSED {
+  background: var(--color-bg-input);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,37 @@
+import styles from './Input.module.css';
+
+export default function Input({
+  label,
+  error,
+  type = 'text',
+  id,
+  className = '',
+  ...props
+}) {
+  const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
+
+  return (
+    <div className={`${styles.field} ${className}`}>
+      {label && (
+        <label htmlFor={inputId} className={styles.label}>
+          {label}
+        </label>
+      )}
+      {type === 'textarea' ? (
+        <textarea
+          id={inputId}
+          className={`${styles.input} ${styles.textarea} ${error ? styles.error : ''}`}
+          {...props}
+        />
+      ) : (
+        <input
+          id={inputId}
+          type={type}
+          className={`${styles.input} ${error ? styles.error : ''}`}
+          {...props}
+        />
+      )}
+      {error && <span className={styles.errorText}>{error}</span>}
+    </div>
+  );
+}

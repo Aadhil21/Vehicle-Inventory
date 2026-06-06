@@ -1,0 +1,132 @@
+.section {
+  padding: var(--space-4xl) 0;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+.card {
+  position: relative;
+  padding: var(--space-3xl);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all var(--transition-slow);
+  display: block;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-hover);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+.hypercar {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+}
+
+.hypercar .cardGlow {
+  background: radial-gradient(circle at 30% 70%, rgba(0, 240, 255, 0.1) 0%, transparent 60%);
+}
+
+.hypercar:hover {
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.motorcycle {
+  background: linear-gradient(135deg, rgba(240, 165, 0, 0.05) 0%, rgba(239, 68, 68, 0.05) 100%);
+}
+
+.motorcycle .cardGlow {
+  background: radial-gradient(circle at 30% 70%, rgba(240, 165, 0, 0.1) 0%, transparent 60%);
+}
+
+.motorcycle:hover {
+  box-shadow: var(--shadow-glow-amber);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  max-width: 360px;
+}
+
+.cardLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: gap var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hypercar .cardLink {
+  color: var(--color-accent-hypercar);
+}
+
+.motorcycle .cardLink {
+  color: var(--color-accent-motorcycle);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 240px;
+    padding: var(--space-2xl);
+  }
+}

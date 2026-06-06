@@ -1,0 +1,31 @@
+.button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.button:hover {
+  background: var(--color-bg-card-hover);
+  transform: scale(1.1);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.active {
+  background: var(--color-danger-dim);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
